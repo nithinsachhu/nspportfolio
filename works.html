@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Works — Nithin Sachu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-alt: #f2f2f0;
+      --text: #111110;
+      --text-muted: #666662;
+      --border: #e5e5e2;
+      --radius: 12px;
+      --max-w: 1120px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 250, 250, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 500; font-size: 0.95rem; letter-spacing: -0.02em; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a.active { font-weight: 500; }
+    .view-toggle {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .view-btn {
+      width: 28px;
+      height: 26px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: background 0.2s, color 0.2s;
+    }
+    .view-btn.active { background: var(--surface-alt); color: var(--text); }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    .works-hero {
+      padding: 72px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .back-link:hover { color: var(--text); }
+    .works-hero h1 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .works-hero p {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 580px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 40px 0 24px;
+    }
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .section-count { font-size: 0.8rem; color: var(--text-muted); }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      padding-bottom: 88px;
+      border-bottom: 1px solid var(--border);
+    }
+    .work-grid.single { grid-template-columns: 1fr; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.35s var(--ease), border-color 0.25s ease, box-shadow 0.35s var(--ease);
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #c9c9c4;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+    }
+    .card-art {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+    .work-grid.single .card-art { aspect-ratio: 21 / 9; }
+    .card-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .card-title { font-size: 1.08rem; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .card-desc { font-size: 0.875rem; color: var(--text-muted); }
+    .card-meta { text-align: right; font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
+
+    .art-arconai { background: #141416; color: #f5f5f4; }
+    .art-voxera { background: #f0f2f8; color: #161822; }
+    .art-socialo { background: #f5f3ee; color: #1d1b18; }
+    .art-creston { background: #1b2220; color: #eef2f0; }
+
+    .mock-window {
+      width: 100%;
+      max-width: 440px;
+      border-radius: 10px;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.28);
+    }
+    .mock-light {
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,0.08);
+      box-shadow: 0 18px 36px rgba(0,0,0,0.06);
+    }
+    .mock-bar { display: flex; gap: 6px; margin-bottom: 14px; }
+    .mock-bar span { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.22; }
+    .mock-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mock-tile {
+      border-radius: 6px;
+      padding: 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .mock-light .mock-tile { background: #f7f7f5; border: 1px solid #ecece8; }
+    .mock-k { font-size: 0.65rem; opacity: 0.6; text-transform: uppercase; letter-spacing: 0.06em; }
+    .mock-v { font-size: 1.15rem; font-weight: 500; margin-top: 4px; letter-spacing: -0.02em; }
+
+    footer {
+      padding: 48px 0 64px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 768px) {
+      .work-grid { grid-template-columns: 1fr; }
+      .view-toggle { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">N-S</a>
+      <nav class="nav-links">
+        <a href="works.html" class="active">Work</a>
+        <a href="about.html">About</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="works-hero">
+      <a href="index.html" class="back-link">← Back to home</a>
+      <h1>Works</h1>
+      <p>All selected product design, UX systems, and editorial case studies. Click any card to read the full study.</p>
+    </section>
+
+    <div class="section-head" style="align-items: center;">
+      <span class="section-label">All Case Studies</span>
+      <div style="display:flex; align-items:center; gap:14px;">
+        <div class="view-toggle" role="group" aria-label="Grid layout toggle">
+          <button class="view-btn" id="btnSingle" title="Single column view" aria-label="Single column view">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <rect x="1.5" y="2" width="11" height="4" rx="1" stroke="currentColor" stroke-width="1.3"/>
+              <rect x="1.5" y="8" width="11" height="4" rx="1" stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+          </button>
+          <button class="view-btn active" id="btnTwo" title="Two column view" aria-label="Two column view">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <rect x="1.5" y="2" width="4.5" height="10" rx="1" stroke="currentColor" stroke-width="1.3"/>
+              <rect x="8" y="2" width="4.5" height="10" rx="1" stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="work-grid" id="worksGrid"></div>
+
+    <footer>
+      <span>© <span id="year"></span> Nithin Sachu</span>
+      <div style="display:flex; gap:20px;">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const projects = [
+      {
+        id: 'arconai',
+        title: 'Arconai',
+        subtitle: 'Enterprise AI command center & observability',
+        year: '2025',
+        role: 'Lead Product Designer',
+        artClass: 'art-arconai',
+        artHTML: `
+          <div class="mock-window">
+            <div class="mock-bar"><span></span><span></span><span></span></div>
+            <div class="mock-grid">
+              <div class="mock-tile"><div class="mock-k">Latency p95</div><div class="mock-v">142 ms</div></div>
+              <div class="mock-tile"><div class="mock-k">Eval Score</div><div class="mock-v">98.4%</div></div>
+            </div>
+            <svg viewBox="0 0 360 64" width="100%" height="64" style="margin-top:12px;">
+              <path d="M0,48 C60,44 90,18 150,24 C210,30 260,8 360,14" fill="none" stroke="#a3e635" stroke-width="2"/>
+              <path d="M0,48 C60,44 90,18 150,24 C210,30 260,8 360,14 L360,64 L0,64 Z" fill="rgba(163,230,53,0.12)"/>
+            </svg>
+          </div>
+        `
+      },
+      {
+        id: 'voxera-ai',
+        title: 'Voxera AI',
+        subtitle: 'Real-time voice agent studio & workflow builder',
+        year: '2025',
+        role: 'Product & UX Design',
+        artClass: 'art-voxera',
+        artHTML: `
+          <div class="mock-window mock-light">
+            <div class="mock-bar"><span></span><span></span><span></span></div>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+              <div style="font-size:0.78rem; font-weight:500;">Live Call Flow · Support v4</div>
+              <div style="font-size:0.7rem; color:#16a34a;">● Active</div>
+            </div>
+            <svg viewBox="0 0 360 56" width="100%" height="56">
+              <rect x="8" y="20" width="10" height="16" rx="5" fill="#161822" opacity="0.25"/>
+              <rect x="26" y="10" width="10" height="36" rx="5" fill="#161822" opacity="0.6"/>
+              <rect x="44" y="16" width="10" height="24" rx="5" fill="#161822" opacity="0.4"/>
+              <rect x="62" y="6" width="10" height="44" rx="5" fill="#2563eb"/>
+              <rect x="80" y="14" width="10" height="28" rx="5" fill="#2563eb" opacity="0.7"/>
+              <rect x="98" y="22" width="10" height="12" rx="5" fill="#161822" opacity="0.25"/>
+              <rect x="128" y="14" width="220" height="28" rx="6" fill="#f0f2f8"/>
+              <text x="142" y="32" font-size="11" fill="#334155" font-family="Inter, sans-serif">Confirm booking &amp; send SMS receipt</text>
+            </svg>
+          </div>
+        `
+      },
+      {
+        id: 'socialo',
+        title: 'Socialo',
+        subtitle: 'Creator scheduling & audience analytics suite',
+        year: '2024',
+        role: 'End-to-End UX',
+        artClass: 'art-socialo',
+        artHTML: `
+          <div class="mock-window mock-light">
+            <div class="mock-bar"><span></span><span></span><span></span></div>
+            <div class="mock-grid">
+              <div class="mock-tile"><div class="mock-k">Reach (7d)</div><div class="mock-v">412.8k</div></div>
+              <div class="mock-tile"><div class="mock-k">Queue Health</div><div class="mock-v">14 Posts</div></div>
+            </div>
+            <div style="margin-top:12px; height:8px; background:#ecece8; border-radius:99px; overflow:hidden;">
+              <div style="width:74%; height:100%; background:#1d1b18; border-radius:99px;"></div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'creston-vale-law',
+        title: 'Creston Vale Law',
+        subtitle: 'Editorial web identity & client intake experience',
+        year: '2024',
+        role: 'Design Direction',
+        artClass: 'art-creston',
+        artHTML: `
+          <div class="mock-window">
+            <div style="font-family:Newsreader, Georgia, serif; font-size:1.35rem; line-height:1.25; margin-bottom:16px;">
+              Quiet counsel for complex commercial disputes.
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.72rem; opacity:0.65; border-top:1px solid rgba(255,255,255,0.16); padding-top:12px;">
+              <span>Practice Areas</span>
+              <span>Partners</span>
+              <span>Private Intake →</span>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    const worksGrid = document.getElementById('worksGrid');
+    worksGrid.innerHTML = projects.map(p => `
+      <a class="card" href="studies/${p.id}/index.html" aria-label="Open ${p.title} case study">
+        <div class="card-art ${p.artClass}">${p.artHTML}</div>
+        <div class="card-body">
+          <div>
+            <h2 class="card-title">${p.title}</h2>
+            <p class="card-desc">${p.subtitle}</p>
+          </div>
+          <div class="card-meta">${p.year}<br/>${p.role}</div>
+        </div>
+      </a>
+    `).join('');
+
+    document.getElementById('btnSingle').addEventListener('click', () => {
+      worksGrid.classList.add('single');
+      document.getElementById('btnSingle').classList.add('active');
+      document.getElementById('btnTwo').classList.remove('active');
+    });
+    document.getElementById('btnTwo').addEventListener('click', () => {
+      worksGrid.classList.remove('single');
+      document.getElementById('btnTwo').classList.add('active');
+      document.getElementById('btnSingle').classList.remove('active');
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <script>
+    (function () {
+      let audioCtx = null;
+      function playClickSound() {
+        try {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) return;
+          if (!audioCtx) audioCtx = new AudioContext();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.028);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.08, now + 0.003);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.032);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + 0.035);
+        } catch (_) {}
+      }
+
+      document.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        const target = e.target.closest('a, button, [role="button"], .card, .view-btn, .close-btn, .pill-link');
+        if (target) playClickSound();
+      }, { passive: true });
+    })();
+  </script>
+
+</body>
+</html>

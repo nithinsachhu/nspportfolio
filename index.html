@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nithin Sachu — Senior Product & UX Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-alt: #f2f2f0;
+      --text: #111110;
+      --text-muted: #666662;
+      --border: #e5e5e2;
+      --accent: #111110;
+      --green: #16a34a;
+      --radius: 12px;
+      --max-w: 1120px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 250, 250, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+    .nav-links a:hover, .nav-links button:hover { color: var(--text); }
+    .view-toggle {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .view-btn {
+      width: 28px;
+      height: 26px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: background 0.2s, color 0.2s;
+    }
+    .view-btn.active {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Minimal d-s.me Hero */
+    .hero {
+      padding: 96px 0 64px;
+    }
+    .hero h1 {
+      font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.35;
+      max-width: 560px;
+      margin-bottom: 14px;
+    }
+    .hero-sub {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .btn-pill-dark {
+      background: #1f3d32;
+      color: #ffffff;
+    }
+    .btn-pill-dark:hover { background: #172f26; }
+    .btn-pill-light {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-pill-light:hover { border-color: #bcbcb6; }
+
+    /* Stats Row (compact left-aligned block) */
+    .stats-row {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 560px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      margin-bottom: 24px;
+      gap: 16px;
+    }
+    .stat-item {
+      padding: 0 16px;
+      border-left: 1px solid var(--border);
+    }
+    .stat-item:first-child {
+      padding-left: 0;
+      border-left: none;
+    }
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 2.4vw, 2rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      max-width: 150px;
+    }
+
+    /* Experience Cards Row (matching red box in image_8a3032.jpg) */
+    .exp-cards {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 560px;
+      gap: 12px;
+    }
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: block;
+      transition: border-color 0.2s, transform 0.25s var(--ease);
+    }
+    .exp-card:hover {
+      border-color: #cfcfca;
+      transform: translateY(-2px);
+    }
+    .exp-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .exp-company {
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .exp-role {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+    .exp-dates {
+      display: block;
+      font-size: 0.74rem;
+      color: #8a8a85;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 56px 0 28px;
+    }
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .section-count {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Work Grid */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      padding-bottom: 88px;
+      border-bottom: 1px solid var(--border);
+    }
+    .work-grid.single {
+      grid-template-columns: 1fr;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease), border-color 0.25s ease, box-shadow 0.35s var(--ease);
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #c9c9c4;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+    }
+    .card-art {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+    .work-grid.single .card-art {
+      aspect-ratio: 21 / 9;
+    }
+    .card-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .card-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+    .card-meta {
+      text-align: right;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Bespoke Card Artworks */
+    .art-arconai { background: #141416; color: #f5f5f4; }
+    .art-voxera { background: #f0f2f8; color: #161822; }
+    .art-socialo { background: #f5f3ee; color: #1d1b18; }
+    .art-creston { background: #1b2220; color: #eef2f0; }
+
+    .mock-window {
+      width: 100%;
+      max-width: 440px;
+      border-radius: 10px;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.28);
+    }
+    .mock-light {
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,0.08);
+      box-shadow: 0 18px 36px rgba(0,0,0,0.06);
+    }
+    .mock-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .mock-bar span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.22;
+    }
+    .mock-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .mock-tile {
+      border-radius: 6px;
+      padding: 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .mock-light .mock-tile {
+      background: #f7f7f5;
+      border: 1px solid #ecece8;
+    }
+    .mock-k { font-size: 0.65rem; opacity: 0.6; text-transform: uppercase; letter-spacing: 0.06em; }
+    .mock-v { font-size: 1.15rem; font-weight: 500; margin-top: 4px; letter-spacing: -0.02em; }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 64px;
+      padding-bottom: 88px;
+      border-bottom: 1px solid var(--border);
+    }
+    .about-copy h2 {
+      font-size: 1.5rem;
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+    .about-copy p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 20px;
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+    }
+    .timeline-item:last-child { border-bottom: 1px solid var(--border); }
+    .tl-year { font-size: 0.82rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .tl-role { font-size: 0.98rem; font-weight: 500; letter-spacing: -0.015em; }
+    .tl-org { font-size: 0.88rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Footer */
+    footer {
+      padding: 56px 0 64px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .footer-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .btn-primary {
+      background: var(--text);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #2c2c29; }
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { border-color: #bcbcb6; }
+    .footer-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .footer-meta a:hover { color: var(--text); }
+
+    /* Drawers */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 16, 0.36);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: min(740px, 100vw);
+      background: var(--surface);
+      z-index: 70;
+      transform: translateX(100%);
+      transition: transform 0.38s var(--ease);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 18px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .drawer-scroll {
+      padding: 36px 28px 48px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+    .close-btn:hover { background: var(--surface-alt); }
+    .drawer h2 {
+      font-size: 2rem;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+    .drawer-lead {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .metric-val { font-size: 1.4rem; font-weight: 500; letter-spacing: -0.025em; }
+    .metric-lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+    .drawer-sec { margin-bottom: 28px; }
+    .drawer-sec h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .drawer-sec p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--text);
+    }
+    .next-proj {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Contact Form */
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--text);
+      background: var(--surface);
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 768px) {
+      .stats-row { grid-template-columns: 1fr; gap: 24px; }
+      .stat-item { padding-left: 0; border-left: none; }
+      .exp-cards { grid-template-columns: 1fr; }
+      .work-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 36px; }
+      .timeline-item { grid-template-columns: 1fr; gap: 4px; }
+      .metrics-strip { grid-template-columns: 1fr 1fr; }
+      .nav-links { gap: 16px; }
+      .view-toggle { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="brand">N-S</a>
+      <nav class="nav-links">
+        <a href="works.html">Work</a>
+        <a href="about.html">About</a>
+        <button id="openContactNav">Contact</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Hi, I'm Nithin Sachu. I design products, direct projects, and help teams build clear, high-trust software.</h1>
+      <p class="hero-sub">Previously at Blackhawk Network · Founder at TicketDot Technologies</p>
+
+      <div class="hero-actions">
+        <a href="works.html" class="btn-pill btn-pill-dark">
+          View selected work
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 5.25L7 9.25L11 5.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <button id="openContactHero" class="btn-pill btn-pill-light">
+          Get in touch
+        </button>
+      </div>
+
+      <!-- Numbers Row -->
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-num">7+</div>
+          <div class="stat-label">years shipping enterprise &amp; consumer products</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">1M+</div>
+          <div class="stat-label">users reached across web &amp; mobile platforms</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">20+</div>
+          <div class="stat-label">features owned end-to-end, start to finish</div>
+        </div>
+      </div>
+
+      <!-- Experience Cards Row -->
+      <div class="exp-cards">
+        <div class="exp-card">
+          <div class="exp-logo" style="background:#111110; color:#ffffff;">TD</div>
+          <div class="exp-company">TicketDot Technologies</div>
+          <div class="exp-role">Founder &amp; Product Lead</div>
+          <div class="exp-dates">2025 – Present</div>
+        </div>
+        <div class="exp-card">
+          <div class="exp-logo" style="background:#1f3d32; color:#ffffff;">BH</div>
+          <div class="exp-company">Blackhawk Network</div>
+          <div class="exp-role">Senior UX Designer</div>
+          <div class="exp-dates">Previous Role</div>
+        </div>
+        <div class="exp-card">
+          <div class="exp-logo" style="background:#2563eb; color:#ffffff;">KS</div>
+          <div class="exp-company">Kerala Startup Mission</div>
+          <div class="exp-role">VC 101 Founder Cohort</div>
+          <div class="exp-dates">UL CyberPark</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="section-head" style="align-items: center;">
+        <span class="section-label">Selected Work</span>
+        <div style="display:flex; align-items:center; gap:14px;">
+        <div class="view-toggle" role="group" aria-label="Grid layout toggle">
+          <button class="view-btn" id="btnSingle" title="Single column view" aria-label="Single column view">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <rect x="1.5" y="2" width="11" height="4" rx="1" stroke="currentColor" stroke-width="1.3"/>
+              <rect x="1.5" y="8" width="11" height="4" rx="1" stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+          </button>
+          <button class="view-btn active" id="btnTwo" title="Two column view" aria-label="Two column view">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <rect x="1.5" y="2" width="4.5" height="10" rx="1" stroke="currentColor" stroke-width="1.3"/>
+              <rect x="8" y="2" width="4.5" height="10" rx="1" stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+          </button>
+        </div>
+        </div>
+      </div>
+      <div class="work-grid" id="workGrid"></div>
+    </section>
+
+    <section id="about" class="about-grid" style="padding-top: 64px;">
+      <div class="about-copy">
+        <span class="section-label" style="display:block; margin-bottom:14px;">About</span>
+        <h2>Product systems, end-to-end UX, and founder-led execution.</h2>
+        <p>
+          I’ve worked across fintech, AI tooling, and consumer platforms—moving comfortably from early product strategy and interaction architecture to design systems and implementation handoff.
+        </p>
+        <div class="pill-list">
+          <span class="pill">Product Strategy</span>
+          <span class="pill">Interaction Design</span>
+          <span class="pill">Design Systems</span>
+          <span class="pill">AI Workflows</span>
+          <span class="pill">Prototyping</span>
+          <span class="pill">UX Research</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="timeline-item">
+          <div class="tl-year">2025 — Present</div>
+          <div>
+            <div class="tl-role">Founder</div>
+            <div class="tl-org">TicketDot Technologies Pvt Ltd · YC W26 Applicant</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-year">Bootcamp</div>
+          <div>
+            <div class="tl-role">VC 101 Founder Cohort</div>
+            <div class="tl-org">Kerala Startup Mission · UL CyberPark</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-year">Previous</div>
+          <div>
+            <div class="tl-role">Senior User Experience Designer</div>
+            <div class="tl-org">Blackhawk Network</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-cta">
+        <button class="btn btn-primary" id="openContactFoot">Start a conversation</button>
+        <button class="btn btn-secondary" id="copyEmailBtn">Copy email address</button>
+      </div>
+      <div class="footer-meta">
+        <a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://x.com" target="_blank" rel="noreferrer">X / Twitter</a>
+        <span>© <span id="year"></span> Nithin Sachu</span>
+      </div>
+    </footer>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Case Study Drawer -->
+  <aside class="drawer" id="caseDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="section-label" id="drawerEyebrow">Case Study</span>
+      <button class="close-btn" id="closeCaseBtn" aria-label="Close case study">×</button>
+    </div>
+    <div class="drawer-scroll" id="caseContent"></div>
+  </aside>
+
+  <!-- Contact Drawer -->
+  <aside class="drawer" id="contactDrawer" aria-hidden="true" style="width: min(500px, 100vw);">
+    <div class="drawer-head">
+      <span class="section-label">Get in touch</span>
+      <button class="close-btn" id="closeContactBtn" aria-label="Close contact drawer">×</button>
+    </div>
+    <div class="drawer-scroll">
+      <h2>Let’s talk about your product.</h2>
+      <p class="drawer-lead">Share a brief note about your timeline, scope, or team. I typically respond within one business day.</p>
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="cName">Name</label>
+          <input id="cName" type="text" required placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label for="cEmail">Email</label>
+          <input id="cEmail" type="email" required placeholder="you@company.com" />
+        </div>
+        <div class="form-group">
+          <label for="cMsg">Project details</label>
+          <textarea id="cMsg" rows="5" required placeholder="What are you building?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Send message</button>
+      </form>
+      <div id="contactSuccess" style="display:none; padding: 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg);">
+        <div style="font-weight:500; margin-bottom:6px;">Message sent</div>
+        <p style="font-size:0.9rem; color:var(--text-muted);">Thanks for reaching out—your note has been recorded.</p>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast">Email copied to clipboard</div>
+
+  <script>
+    const projects = [
+      {
+        id: 'arconai',
+        title: 'Arconai',
+        subtitle: 'Enterprise AI command center & observability',
+        year: '2025',
+        role: 'Lead Product Designer',
+        artClass: 'art-arconai',
+        artHTML: `
+          <div class="mock-window">
+            <div class="mock-bar"><span></span><span></span><span></span></div>
+            <div class="mock-grid">
+              <div class="mock-tile"><div class="mock-k">Latency p95</div><div class="mock-v">142 ms</div></div>
+              <div class="mock-tile"><div class="mock-k">Eval Score</div><div class="mock-v">98.4%</div></div>
+            </div>
+            <svg viewBox="0 0 360 64" width="100%" height="64" style="margin-top:12px;">
+              <path d="M0,48 C60,44 90,18 150,24 C210,30 260,8 360,14" fill="none" stroke="#a3e635" stroke-width="2"/>
+              <path d="M0,48 C60,44 90,18 150,24 C210,30 260,8 360,14 L360,64 L0,64 Z" fill="rgba(163,230,53,0.12)"/>
+            </svg>
+          </div>
+        `,
+        overview: 'Redesigned Arconai’s core operational workspace so engineering and trust teams could monitor model behavior, inspect trace regressions, and resolve alerts in a single unified view.',
+        problem: 'Teams were switching between four fragmented dashboards to diagnose prompt drift, causing slow incident response and low confidence in automated evaluations.',
+        metrics: [
+          { val: '-42%', lbl: 'Mean time to triage' },
+          { val: '3.1×', lbl: 'Faster trace review' },
+          { val: '94%', lbl: 'Team adoption in 30d' }
+        ],
+        solution: 'Introduced a keyboard-first inspection drawer, unified trace timelines, and progressive disclosure for token-level diffs while establishing a modular dark-mode design system.'
+      },
+      {
+        id: 'voxera-ai',
+        title: 'Voxera AI',
+        subtitle: 'Real-time voice agent studio & workflow builder',
+        year: '2025',
+        role: 'Product & UX Design',
+        artClass: 'art-voxera',
+        artHTML: `
+          <div class="mock-window mock-light">
+            <div class="mock-bar"><span></span><span></span><span></span></div>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+              <div style="font-size:0.78rem; font-weight:500;">Live Call Flow · Support v4</div>
+              <div style="font-size:0.7rem; color:#16a34a;">● Active</div>
+            </div>
+            <svg viewBox="0 0 360 56" width="100%" height="56">
+              <rect x="8" y="20" width="10" height="16" rx="5" fill="#161822" opacity="0.25"/>
+              <rect x="26" y="10" width="10" height="36" rx="5" fill="#161822" opacity="0.6"/>
+              <rect x="44" y="16" width="10" height="24" rx="5" fill="#161822" opacity="0.4"/>
+              <rect x="62" y="6" width="10" height="44" rx="5" fill="#2563eb"/>
+              <rect x="80" y="14" width="10" height="28" rx="5" fill="#2563eb" opacity="0.7"/>
+              <rect x="98" y="22" width="10" height="12" rx="5" fill="#161822" opacity="0.25"/>
+              <rect x="128" y="14" width="220" height="28" rx="6" fill="#f0f2f8"/>
+              <text x="142" y="32" font-size="11" fill="#334155" font-family="Inter, sans-serif">Confirm booking &amp; send SMS receipt</text>
+            </svg>
+          </div>
+        `,
+        overview: 'Designed an intuitive canvas and live-testing studio for configuring conversational voice agents without writing brittle state-machine code.',
+        problem: 'Non-technical operations leads struggled to test edge-case interruptions and handoffs, bottlenecking every prompt change on backend engineers.',
+        metrics: [
+          { val: '2.4×', lbl: 'Faster flow publishing' },
+          { val: '-38%', lbl: 'Escalation errors' },
+          { val: '18 min', lbl: 'Time to first agent' }
+        ],
+        solution: 'Paired a structured node list with an inline audio simulator, live transcript annotations, and one-click version snapshots for safe rollbacks.'
+      },
+      {
+        id: 'socialo',
+        title: 'Socialo',
+        subtitle: 'Creator scheduling & audience analytics suite',
+        year: '2024',
+        role: 'End-to-End UX',
+        artClass: 'art-socialo',
+        artHTML: `
+          <div class="mock-window mock-light">
+            <div class="mock-bar"><span></span><span></span><span></span></div>
+            <div class="mock-grid">
+              <div class="mock-tile"><div class="mock-k">Reach (7d)</div><div class="mock-v">412.8k</div></div>
+              <div class="mock-tile"><div class="mock-k">Queue Health</div><div class="mock-v">14 Posts</div></div>
+            </div>
+            <div style="margin-top:12px; height:8px; background:#ecece8; border-radius:99px; overflow:hidden;">
+              <div style="width:74%; height:100%; background:#1d1b18; border-radius:99px;"></div>
+            </div>
+          </div>
+        `,
+        overview: 'Crafted a calm editorial calendar and analytics workspace built for independent creators and lean brand teams managing multi-channel campaigns.',
+        problem: 'Existing social suites felt cluttered with enterprise ad controls, overwhelming creators who simply wanted clarity on what to publish next.',
+        metrics: [
+          { val: '+29%', lbl: 'Weekly active retention' },
+          { val: '4.8/5', lbl: 'Onboarding satisfaction' },
+          { val: '2.0×', lbl: 'Scheduled posts/user' }
+        ],
+        solution: 'Unified drafting, live channel previews, and best-time recommendations into a single distraction-free split view.'
+      },
+      {
+        id: 'creston-vale-law',
+        title: 'Creston Vale Law',
+        subtitle: 'Editorial web identity & client intake experience',
+        year: '2024',
+        role: 'Design Direction',
+        artClass: 'art-creston',
+        artHTML: `
+          <div class="mock-window">
+            <div style="font-family:Newsreader, Georgia, serif; font-size:1.35rem; line-height:1.25; margin-bottom:16px;">
+              Quiet counsel for complex commercial disputes.
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.72rem; opacity:0.65; border-top:1px solid rgba(255,255,255,0.16); padding-top:12px;">
+              <span>Practice Areas</span>
+              <span>Partners</span>
+              <span>Private Intake →</span>
+            </div>
+          </div>
+        `,
+        overview: 'Created a restrained, typographic digital presence and structured client intake portal for a boutique commercial litigation firm.',
+        problem: 'The firm’s legacy site felt dated and generic, failing to reflect the rigor and discretion expected by corporate counsel and founders.',
+        metrics: [
+          { val: '+51%', lbl: 'Qualified inquiries' },
+          { val: '0.8s', lbl: 'Largest contentful paint' },
+          { val: '-34%', lbl: 'Intake drop-off' }
+        ],
+        solution: 'Anchored the visual language in crisp serif typography, generous whitespace, and a calm two-step matter inquiry flow.'
+      }
+    ];
+
+    const workGrid = document.getElementById('workGrid');
+    const overlay = document.getElementById('overlay');
+    const caseDrawer = document.getElementById('caseDrawer');
+    const caseContent = document.getElementById('caseContent');
+    const contactDrawer = document.getElementById('contactDrawer');
+    const toast = document.getElementById('toast');
+
+    function renderGrid() {
+      workGrid.innerHTML = projects.map(p => `
+        <a class="card" href="studies/${p.id}/index.html" aria-label="Open ${p.title} case study">
+          <div class="card-art ${p.artClass}">${p.artHTML}</div>
+          <div class="card-body">
+            <div>
+              <h3 class="card-title">${p.title}</h3>
+              <p class="card-desc">${p.subtitle}</p>
+            </div>
+            <div class="card-meta">${p.year}<br/>${p.role}</div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function openCase(id) {
+      const idx = projects.findIndex(p => p.id === id);
+      const p = projects[idx];
+      const next = projects[(idx + 1) % projects.length];
+      document.getElementById('drawerEyebrow').textContent = `${p.role} · ${p.year}`;
+      caseContent.innerHTML = `
+        <h2>${p.title}</h2>
+        <p class="drawer-lead">${p.overview}</p>
+        <div class="card-art ${p.artClass}" style="border-radius:10px; border:1px solid var(--border); margin-bottom:28px;">${p.artHTML}</div>
+        <div class="metrics-strip">
+          ${p.metrics.map(m => `<div><div class="metric-val">${m.val}</div><div class="metric-lbl">${m.lbl}</div></div>`).join('')}
+        </div>
+        <div class="drawer-sec">
+          <h3>The Problem</h3>
+          <p>${p.problem}</p>
+        </div>
+        <div class="drawer-sec">
+          <h3>Process &amp; Solution</h3>
+          <p>${p.solution}</p>
+        </div>
+        <div class="next-proj">
+          <div>
+            <div class="section-label">Next Project</div>
+            <div style="font-size:1.05rem; font-weight:500; margin-top:4px;">${next.title}</div>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <a class="btn btn-primary" href="studies/${p.id}/index.html">Full page →</a>
+            <button class="btn btn-secondary" id="nextProjBtn">Next →</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('nextProjBtn').addEventListener('click', () => openCase(next.id));
+      contactDrawer.classList.remove('open');
+      overlay.classList.add('open');
+      caseDrawer.classList.add('open');
+      caseDrawer.setAttribute('aria-hidden', 'false');
+    }
+
+    function openContact() {
+      caseDrawer.classList.remove('open');
+      overlay.classList.add('open');
+      contactDrawer.classList.add('open');
+      contactDrawer.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeAll() {
+      overlay.classList.remove('open');
+      caseDrawer.classList.remove('open');
+      contactDrawer.classList.remove('open');
+      caseDrawer.setAttribute('aria-hidden', 'true');
+      contactDrawer.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('btnSingle').addEventListener('click', () => {
+      workGrid.classList.add('single');
+      document.getElementById('btnSingle').classList.add('active');
+      document.getElementById('btnTwo').classList.remove('active');
+    });
+    document.getElementById('btnTwo').addEventListener('click', () => {
+      workGrid.classList.remove('single');
+      document.getElementById('btnTwo').classList.add('active');
+      document.getElementById('btnSingle').classList.remove('active');
+    });
+
+    document.getElementById('openContactNav').addEventListener('click', openContact);
+    document.getElementById('openContactHero').addEventListener('click', openContact);
+    document.getElementById('openContactFoot').addEventListener('click', openContact);
+    document.getElementById('closeCaseBtn').addEventListener('click', closeAll);
+    document.getElementById('closeContactBtn').addEventListener('click', closeAll);
+    overlay.addEventListener('click', closeAll);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+
+    document.getElementById('copyEmailBtn').addEventListener('click', () => {
+      const email = 'hello@nithinsachu.com';
+      if (navigator.clipboard) navigator.clipboard.writeText(email).catch(() => {});
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      e.target.style.display = 'none';
+      document.getElementById('contactSuccess').style.display = 'block';
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderGrid();
+  </script>
+
+  <script>
+    (function () {
+      let audioCtx = null;
+      function playClickSound() {
+        try {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) return;
+          if (!audioCtx) audioCtx = new AudioContext();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.028);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.08, now + 0.003);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.032);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + 0.035);
+        } catch (_) {}
+      }
+
+      document.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        const target = e.target.closest('a, button, [role="button"], .card, .view-btn, .close-btn, .pill-link');
+        if (target) playClickSound();
+      }, { passive: true });
+    })();
+  </script>
+
+</body>
+</html>
